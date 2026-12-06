@@ -137,17 +137,17 @@ If your DSH does not support `dsh plugin add`, copy the package into `$DSH_HOME/
 | Node.js | `^24.22.3 \|\| >=26.13.1` in `engines.node`; CI runs `24.22.3` |
 | agy (optional) | `>=1.5.19`, needed only for `ANTIGRAVITY_BACKEND=agy` or `auto` |
 | Distribution | GitHub Release / `dsh plugin add github:...`; no npm registry dependency |
-| Current version | `v0.9.3` released ([Release](https://github.com/qikairo7/dsh-gemini-pool/releases/tag/v0.9.3)); this DSH upgrade is not released yet, see [changelog](./CHANGELOG.md) under Unreleased |
+| Current version | `v0.10.0` ([Release](https://github.com/qikairo7/dsh-gemini-pool/releases/tag/v0.10.0)) |
 
 agy is an optional dependency. You need it only in `agy` or `auto` mode; installation and switching live in "🔀 Runtime backend".
 
 The verified baseline is DSH `0.2.3-alpha.4`. Read the Node range as: `^24.22.3` covers `24.22.3` up to `24.x`, `25.x` is excluded, and `26.x` starts at `26.13.1`. A host outside `engines.dsh` is not supported.
 
-Upgrading from `v0.9.x`: upgrade DSH to `0.2.3-alpha.4`, restart, then open Settings once to refresh quota. Account plan labels now follow the tier Google returns, so the old hard-coded `PRO` tag is gone; a free-tier account shows `Free`.
+Upgrading from `v0.9.x`: first move DSH to `0.2.3-alpha.4` and Node to `24.22.3` or a later 24.x, restart, then open Settings once to refresh quota. Account plan labels now follow the tier Google returns, so the old hard-coded `PRO` tag is gone; a free-tier account shows `Free`.
 
 ### Recent versions
 
-#### Unreleased: DSH 0.2.3-alpha.4 baseline and plain-account support
+#### v0.10.0: DSH 0.2.3-alpha.4 baseline, plain accounts, and an optional agy backend
 
 - Bump the six `@deepseek-ai/dsh-*` devDependencies to `0.2.3-alpha.4`, move `@deepseek-ai/cordis` to `~4.2.0-alpha.3`, and tighten `engines.dsh` to `^0.2.3-alpha.4`.
 - `engines.node` is now `^24.22.3 || >=26.13.1`, and CI pins Node at `24.22.3` instead of the floating `24`.

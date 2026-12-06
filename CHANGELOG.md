@@ -2,7 +2,7 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [Semantic Versioning](https://semver.org/zh-CN/)。
 
-## Unreleased
+## v0.10.0 — 2026-12-06
 
 ### Changed
 - DSH 兼容基线升级到 `0.2.3-alpha.4`：devDependencies 中的 6 个 `@deepseek-ai/dsh-*` 包（credentials、error、host-webserver、home-paths、llm、timeout）从 `0.2.2-rc.5` 升到 `0.2.3-alpha.4`，`@deepseek-ai/cordis` 改为 `~4.2.0-alpha.3`。`engines.dsh` 收紧为 `^0.2.3-alpha.4`。

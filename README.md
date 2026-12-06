@@ -137,17 +137,17 @@ dsh plugin --profile web add ./dist/dsh-gemini-pool-*.tgz
 | Node.js | `^24.22.3 \|\| >=26.13.1`（`engines.node`）。CI 固定跑 `24.22.3` |
 | agy（可选） | `>=1.5.19`，只在 `ANTIGRAVITY_BACKEND=agy` 或 `auto` 时使用 |
 | 分发方式 | GitHub Release / `dsh plugin add github:...`；不依赖 npm registry |
-| 当前版本 | 已发布 `v0.9.3`（见 [Release](https://github.com/qikairo7/dsh-gemini-pool/releases/tag/v0.9.3)）；本次 DSH 升级尚未发布，见 [更新日志](./CHANGELOG.md) 的 Unreleased |
+| 当前版本 | `v0.10.0`（见 [Release](https://github.com/qikairo7/dsh-gemini-pool/releases/tag/v0.10.0)） |
 
 agy 是可选依赖，只有选 `agy` 或 `auto` 模式时才需要，安装与切换见「🔀 运行后端」。
 
 当前验证基线是 DSH `0.2.3-alpha.4`。Node 的范围读作：`^24.22.3` 覆盖 `24.22.3` 到 `24.x`，`25.x` 不在其中，`26.x` 从 `26.13.1` 起。`engines.dsh` 范围外的宿主不在支持范围。
 
-从 `v0.9.x` 升级：先升级 DSH 到 `0.2.3-alpha.4`，重启后打开一次设置页刷新额度。账号的套餐标签改为按 Google 返回的 tier 显示，原来写死的 `PRO` 标签会消失；免费档账号显示 `Free`。
+从 `v0.9.x` 升级：先把 DSH 升到 `0.2.3-alpha.4`、Node 升到 `24.22.3` 或更高的 24.x，重启后打开一次设置页刷新额度。账号的套餐标签改为按 Google 返回的 tier 显示，原来写死的 `PRO` 标签会消失；免费档账号显示 `Free`。
 
 ### 近期版本
 
-#### 未发布：DSH 0.2.3-alpha.4 基线与普通账号适配
+#### v0.10.0：DSH 0.2.3-alpha.4 基线、普通账号与可选 agy 后端
 
 - devDependencies 中的 6 个 `@deepseek-ai/dsh-*` 包升到 `0.2.3-alpha.4`，`@deepseek-ai/cordis` 改为 `~4.2.0-alpha.3`，`engines.dsh` 收紧为 `^0.2.3-alpha.4`。
 - `engines.node` 改为 `^24.22.3 || >=26.13.1`，CI 的 Node 从浮动的 `24` 固定为 `24.22.3`。
