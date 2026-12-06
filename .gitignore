@@ -1,6 +1,8 @@
 node_modules
 dist/
 build/
+.codegraph/
+.codebase-memory/
 .refs/
 .env
 .env.*

@@ -2,6 +2,30 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [Semantic Versioning](https://semver.org/zh-CN/)。
 
+## Unreleased
+
+### Changed
+- DSH 兼容基线升级到 `0.2.3-alpha.4`：devDependencies 中的 6 个 `@deepseek-ai/dsh-*` 包（credentials、error、host-webserver、home-paths、llm、timeout）从 `0.2.2-rc.5` 升到 `0.2.3-alpha.4`，`@deepseek-ai/cordis` 改为 `~4.2.0-alpha.3`。`engines.dsh` 收紧为 `^0.2.3-alpha.4`。
+- Node 要求改为 `^24.22.3 || >=26.13.1`；CI 的 `actions/setup-node` 从浮动的 `24` 固定为 `24.22.3`。
+- `pack:dist` 改用 Node 创建 `dist/`，修复 Windows `cmd.exe` 把 `mkdir -p` 的 `-p` 当目录名的问题。
+- 账号套餐标签改按 Google 返回的 tier 映射：`g1-pro-tier` → Google AI Pro，`g1-ultra-tier` → Google AI Ultra，`free-tier` 与 `legacy-tier` → Free。未知 tier 显示返回的名称或 id，不再默认写 `PRO`；`planLabel` 为空时设置页不再渲染标签。
+- 无实时模型目录时的 fallback 收敛为 `gemini-3-flash`、`gemini-3.1-flash-lite`、`gemini-2.5-flash` 三个模型，移除 Pro 与 Claude / GPT-OSS 条目，普通账号不会看到自己拿不到的模型。
+
+### Added
+- 可选 agy 后端：环境变量 `ANTIGRAVITY_BACKEND` 取 `direct`（默认）/ `auto` / `agy`。agy 模式经本机 `agy` CLI（`>=1.5.19`）发请求，支持文本、图片、模型列表与 usage；在隔离临时工作区运行，不读取项目文件，也不支持 DSH 工具回传，请求带工具时返回 `AGY_TOOLS_UNSUPPORTED`。`auto` 模式只在无工具调用时使用 agy，其余回落直连。
+- agy 后端为每个账号创建隔离 home 并写入 agy token 文件；直连后端仍使用现有 OAuth 账号池。agy 刷新后的 token 会同步回账号池，两种后端都不新增运行时依赖。
+- 新增 `vendor/agy-cli/`：源码来自 `magpie-community/plugins` 的 `packages/agy-cli`，固定 commit `86298250f10ea6aacd92704399b4b69eac5500d5`，MIT 许可，共 35 个文件。`package.json` 的 `files` 加入 `vendor` 与 `THIRD_PARTY_NOTICES.md`。
+- 新增 `THIRD_PARTY_NOTICES.md`，记录 agy-cli 与 node-cross-spawn 的来源、版权、许可和逐文件清单；`LICENSE` 末尾追加第三方声明指引，原 MIT 全文与版权行保持不变。
+
+### 文档
+- README（中英）重写开头的产品定位与对比表，改为兼容普通账号；环境要求与兼容性矩阵同步 DSH `0.2.3-alpha.4` 和 Node `^24.22.3 || >=26.13.1`；新增「运行后端」小节；模型族一览标注普通账号通常只有 Gemini 族；许可证与致谢指向 `THIRD_PARTY_NOTICES.md`。
+
+### 验证
+- `npm run check` 122/122 通过；`npm run pack:dist` 预检与打包通过，发布包包含 `lib/agy-backend.mjs`、`vendor/agy-cli/` 和 `THIRD_PARTY_NOTICES.md`。
+- 本机 `agy 1.5.25` 的真实 ACP `initialize` 握手通过，返回 image 能力与 system prompt append 能力；未执行真实模型推理，避免消耗账号额度。
+- agy 路径的认证文件回读与 token 同步用临时目录实测；`AGY_TOOLS_UNSUPPORTED` 守卫实测触发。
+- CodeGraph 索引 40 个文件、906 个节点、2721 条边；codebase-memory 索引 1009 个节点、2741 条边。
+
 ## v0.9.3 — 2026-11-21
 
 ### Changed
@@ -87,7 +111,7 @@
 - README 排障段措辞修正：doctor 返回的 vision 状态是三行（含 `visionEnabled`），原文「查看两行」已改为「vision 三行」（中英同步）
 
 ### Added
-- **对话命令真实注册（兑现 README 命令表）**：`/antigravity-login`、`/antigravity-quota`、`/antigravity-doctor`、`/antigravity-logout` 此前只是文档承诺——宿主 `commands` 注册表里从未挂载（与 PR #9 补齐的 doctor 路由同类的文档-代码缺口）。现经宿主 `commands` 服务真实注册，handler 复用 web API 路由的同款进程内函数（单一代码路径，无 HTTP 往返）：login 返回授权链接、quota 刷新并按账号列额度、doctor 返回自检全文、logout 须显式带 `confirm` 参数（防误触移除全部凭证）。宿主未提供 `commands` 服务时优雅降级：不注册、不影响插件加载，web API 与 `antigravity-login` CLI 仍可用（中英 README 命令表同步更新）
+- **对话命令真实注册（兑现 README 命令表）**：`/antigravity-login`、`/antigravity-quota`、`/antigravity-doctor`、`/antigravity-logout` 此前只是文档承诺——宿主 `commands` 注册表里从未挂载（与 PR #9 补齐的 doctor 路由同类的文档 - 代码缺口）。现经宿主 `commands` 服务真实注册，handler 复用 web API 路由的同款进程内函数（单一代码路径，无 HTTP 往返）：login 返回授权链接、quota 刷新并按账号列额度、doctor 返回自检全文、logout 须显式带 `confirm` 参数（防误触移除全部凭证）。宿主未提供 `commands` 服务时优雅降级：不注册、不影响插件加载，web API 与 `antigravity-login` CLI 仍可用（中英 README 命令表同步更新）
 - `/antigravity-doctor` 可调用入口（Refs #7）：`GET /antigravity/api/doctor` 返回 doctor 全文（含 `visionEnabled` / `visionBridge` / `visionShim` 三行），只读、拒绝非 GET。README 排障段此前让用户「运行 /antigravity-doctor」，但路由表从未提供该入口（PR #8 遗留缺口），现已按真实入口改写调用说明（中英同步）；快速开始版本口径同步如实区分（整包 0.2.0-rc.2 / 视觉路径另在 0.2.1-alpha.1 验证）
 - 看图桥接决策链可观测（Refs #7）：桥在每条异步路径输出一行判定日志（请求进入、模型判定、改写结果或放行原因），贴图后服务端日志里零 `[Antigravity Pool Vision]` 前缀行，就是「事件没有到达桥」的直接证据；模型判定 resolver 的 unavailable / error 两态、shim 安装结果全部落日志；`/antigravity-doctor` 新增 `visionEnabled` / `visionBridge` / `visionShim` 三行组装状态；池 init 失败不再静默（记入 doctor 状态并告警）。纯观测改动：桥所有分支的判定与放行行为与 v0.8.0 等价（根因修复见上方 Fixed）
 

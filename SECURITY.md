@@ -14,6 +14,7 @@
 ## 凭据处理设计（本插件的隐私承诺）
 
 - Google OAuth token 只写入本机 DSH 数据区（`DSH_HOME`）下的凭据文件，不会上传到任何第三方端点；请求只发往 Google 官方端点
+- 可选 agy 后端会为每个账号创建隔离 home，并把 agy token 文件写入 `$XDG_STATE_HOME/magpie-agy-bridge/accounts/<id>/`（未设置时为 `~/.local/state/magpie-agy-bridge/accounts/<id>/`），文件权限为 `0600`；token 不进入日志、UI 或仓库
 - 所有错误在进入日志 / UI 前经过统一脱敏（`redactSecrets`：覆盖 `ya29.`、Bearer、refresh token、JSON 键值等形态）
 - 设置页与文档截图应使用占位邮箱；如您在发布物中发现真实账号信息，属安全缺陷，请按上文私下报告
 - OAuth 回调服务器仅绑定 loopback；API base 锁定官方域名白名单

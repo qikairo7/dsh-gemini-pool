@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-party notices
+
+This distribution includes third-party source code under vendor/agy-cli/. That
+code is not covered by the MIT grant above; it carries its own MIT license and
+copyright holders. See THIRD_PARTY_NOTICES.md for provenance, copyright lines,
+and the list of copied files, and vendor/agy-cli/LICENSE for the upstream
+license text.
