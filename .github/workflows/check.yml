@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           # GitHub 已弃用 Node 20：即便声明 node-version: 20，runner 也会强制以
-          # Node 24 运行并告警，故直接写 24 对齐实际版本（>=20 仍满足 engines）。
-          node-version: 24
+          # Node 24 运行并告警，故固定到 24.22.3 对齐 engines.node 下限。
+          node-version: 24.22.3
       # Zero runtime dependencies. devDependencies provide the optional peer
       # host packages (@deepseek-ai/*) that lib/index.js statically imports,
       # required for the test suite to load.

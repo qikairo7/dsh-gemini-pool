@@ -1,6 +1,6 @@
 {
   "name": "dsh-gemini-pool",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Multi-account Google Gemini / Antigravity provider for DeepSeek Harness",
   "type": "module",
   "main": "lib/index.js",
@@ -25,33 +25,35 @@
   "files": [
     "lib",
     "bin",
+    "vendor",
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
     "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
     "assets"
   ],
   "bin": {
     "antigravity-login": "bin/antigravity-login.mjs"
   },
   "scripts": {
-    "check": "node --check lib/index.js && node --check lib/text.js && node --check lib/client.js && node --check lib/pool.js && node --check lib/catalog.js && node --check lib/image-tool.js && node --check lib/vision-tool.js && node --check lib/vision-bridge.js && node --check lib/commands.js && node --check bin/antigravity-login.mjs && node --test",
+    "check": "node --check lib/index.js && node --check lib/text.js && node --check lib/client.js && node --check lib/pool.js && node --check lib/catalog.js && node --check lib/agy-backend.mjs && node --check lib/image-tool.js && node --check lib/vision-tool.js && node --check lib/vision-bridge.js && node --check lib/commands.js && node --check bin/antigravity-login.mjs && node --test",
     "prepack": "npm run check",
-    "pack:dist": "mkdir -p dist && npm pack --pack-destination dist"
+    "pack:dist": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\" && npm pack --pack-destination dist"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-error": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-credentials": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.4",
     "@deepseek-ai/schemastery": "^3.19.0",
-    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-timeout": "0.2.2-rc.5"
+    "@deepseek-ai/dsh-home-paths": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-timeout": "0.2.3-alpha.4"
   },
   "engines": {
-    "node": ">=24.9",
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.2.3-alpha.4"
   },
   "keywords": [
     "deepseek-harness",
